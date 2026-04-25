@@ -1,0 +1,1 @@
+import ClientApp from '@/components/ClientApp'; import { fetchPolymarketMarkets, fallbackMarkets } from '@/lib/polymarket'; export default async function Page(){ let initialMarkets; try{ initialMarkets=await fetchPolymarketMarkets(); }catch{ initialMarkets=fallbackMarkets(); } return <ClientApp initialMarkets={initialMarkets} /> }
